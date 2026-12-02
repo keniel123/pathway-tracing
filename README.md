@@ -7,7 +7,7 @@ Keniel Peart, Joanna Grundy — University of Southampton
 
 [Paper (arXiv, coming soon)](#citation) · [Project page](https://keniel123.github.io/pathway-tracing) · [Model weights](https://huggingface.co/keniel123/pathway-tracing)
 
-<p align="center"><img src="docs/fig_architecture.png" width="95%"></p>
+<p align="center"><img src="docs/fig_pipeline.png" width="95%"></p>
 
 A 1D-convolution + self-attention classifier reads all **60,660 genes** of a TCGA RNA-seq
 profile and predicts one of **33 tumour types** (93.1% test accuracy, MCC 0.928, macro AUC
