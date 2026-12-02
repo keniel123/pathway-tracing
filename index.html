@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prediction-to-Pathway Tracing</title>
+  <meta name="description" content="An explainable transformer for pan-cancer classification from 60,660-gene TCGA RNA-seq, with a statistically controlled trace from predictions to genes and pathways.">
+  <meta property="og:title" content="Prediction-to-Pathway Tracing: An Explainable Transformer for Pan-Cancer Classification and Biomarker Discovery">
+  <meta property="og:description" content="Classify 33 tumour types (and normal tissue) from the full transcriptome, then trace each prediction to marker genes and MSigDB signatures, with random-gene-set controls.">
+  <meta property="og:image" content="https://keniel123.github.io/pathway-tracing/static/img/fig_pipeline.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232a78d6'/%3E%3Cpath d='M9 5 C23 11 9 21 23 27 M23 5 C9 11 23 21 9 27' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="static/css/style.css?v=4">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1><span class="name">Prediction-to-Pathway Tracing</span><span class="subtitle">An Explainable Transformer for Pan-Cancer Classification and Biomarker Discovery</span></h1>
+    <ul class="authors">
+      <li>Keniel Peart</li>
+      <li>Joanna Grundy</li>
+    </ul>
+    <p class="affil">University of Southampton, United Kingdom</p>
+    <nav class="links" aria-label="Paper links">
+      <span class="btn disabled" title="The paper will be available on arXiv">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z M14 2v6h6" /></svg>Paper (arXiv, soon)</span>
+      <a class="btn" href="https://github.com/keniel123/pathway-tracing">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17l-5-5 5-5M16 7l5 5-5 5" /></svg>Code</a>
+      <a class="btn" href="https://huggingface.co/keniel123/pathway-tracing">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14" /></svg>Model</a>
+      <a class="btn" href="#bibtex">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16l-7-4-7 4z" /></svg>BibTeX</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="teaser" aria-labelledby="tldr">
+    <figure>
+      <img src="static/img/fig_pipeline.png" alt="Pipeline in three steps. Classify: an RNA-seq profile of 60,660 genes goes through convolutional compression and self-attention to one of 33 cancer types (93.1% test accuracy). Attribute: gradient times input per sample, averaged per cancer type into a gene-effect score between 0 and 1. Trace: genes scoring above 0.5 become markers and are tested for MSigDB CGP enrichment with BH-FDR against random gene sets.">
+    </figure>
+    <p id="tldr" class="tldr">A transformer reads all 60,660 genes of a tumour's RNA-seq profile and predicts its cancer type. Gradient×input then traces each prediction back to marker genes and pathways, and every step is tested against random gene sets of the same size.</p>
+  </section>
+
+  <section aria-labelledby="abstract-h">
+    <h2 id="abstract-h">Abstract</h2>
+    <p>Deep learning models classify cancer types from transcriptomic profiles, but their scientific value is limited when a prediction cannot be traced to the genes and biological functions behind it. We present Prediction-to-Pathway Tracing, an explainable pan-cancer framework that couples a full-transcriptome classifier with a post-hoc biological evidence pipeline and explicit statistical controls. The model classifies 33 TCGA tumour types with 93.1% test accuracy (MCC 0.928, macro AUC 0.994), and 33 types plus normal tissue with 93.6%. Per-sample gradient×input attributions are averaged into a cancer-type-by-gene evidence matrix, from which class-specific marker genes are selected and tested for enrichment in 3,384 MSigDB signatures with Benjamini–Hochberg correction and size-matched random gene-set controls. The trace recovers canonical lineage markers (KLK3 and KLK2 in prostate, ALB in liver, TG in thyroid, SFTPB in lung adenocarcinoma, keratins in head and neck carcinoma), recovers known cancer genes above chance, and gives 54 cancer-type–signature associations at FDR&nbsp;&lt;&nbsp;0.05 (60 with normal tissue) against none for random gene sets. We release code, trained models and all analysis outputs.</p>
+  </section>
+
+  <section aria-labelledby="results-h">
+    <h2 id="results-h">Classification</h2>
+    <figure class="wide">
+      <a href="static/img/fig_architecture.png"><img src="static/img/fig_architecture.png" alt="Architecture: the 60,660-gene profile passes through two 1D convolutions and max pooling, a shared linear projection gives four 512-dimensional tokens, one self-attention layer mixes them and an MLP head predicts the tumour type." loading="lazy"></a>
+      <figcaption>Model: 1D convolutions compress all 60,660 genes into four tokens, one self-attention layer mixes them and an MLP head predicts the type. Click to enlarge.</figcaption>
+    </figure>
+    <div class="table-wrap">
+      <table>
+        <caption>Held-out test sets. Baselines: best of SVM, logistic regression and random forest on principal components.</caption>
+        <thead><tr><th scope="col">Task</th><th scope="col">Test samples</th><th scope="col">Accuracy</th><th scope="col">MCC</th><th scope="col">Best baseline (acc.)</th></tr></thead>
+        <tbody>
+          <tr class="ours"><th scope="row">33 tumour types</th><td>3,118</td><td><b>93.1%</b></td><td><b>0.928</b></td><td>85.2%</td></tr>
+          <tr class="ours"><th scope="row">33 types + normal</th><td>3,337</td><td><b>93.6%</b></td><td><b>0.933</b></td><td>85.4%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure class="wide">
+      <a href="static/img/fig_confusion_web.png"><img src="static/img/fig_confusion_web.png" alt="Row-normalised confusion matrix over 33 TCGA tumour types. Strongly diagonal; largest errors: READ predicted as COAD, UCS as UCEC, ESCA as STAD." loading="lazy"></a>
+      <figcaption>Confusion matrix (33 types). Errors concentrate in types that share tissue of origin: rectal vs. colon, carcinosarcoma vs. endometrial, oesophageal vs. stomach. Click to enlarge.</figcaption>
+    </figure>
+  </section>
+
+  <section aria-labelledby="interp-h">
+    <h2 id="interp-h">Interpretability methods compared</h2>
+    <p>We tried two attribution methods, plain gradient saliency and gradient×input, each with two ways of turning per-sample attributions into marker genes. Saliency favours genes that are barely expressed, and its markers are no better than random. Gradient×input averaged per cancer type gives short, specific lists with significant pathway associations; it is the method used throughout.</p>
+    <figure class="wide">
+      <img src="static/img/fig_attribution_compare.png" alt="Left: unique marker genes per configuration on a log scale. Right: significant class–signature associations; only gradient times input configurations have any." loading="lazy">
+      <figcaption>Aggregation sets how many markers are kept; the attribution method decides whether they carry signal.</figcaption>
+    </figure>
+  </section>
+
+  <section aria-labelledby="finds-h">
+    <h2 id="finds-h">What the trace finds</h2>
+    <figure class="wide">
+      <img src="static/img/fig_top_genes.png" alt="Top gene-effect scores per cancer type under gradient times input." loading="lazy">
+      <figcaption>Each type's evidence is dominated by canonical lineage markers: KLK3, KLK2, MSMB (prostate), ALB, APOA2 (liver), TG (thyroid), PMEL (melanoma), SFTPB (lung adenocarcinoma), KRT14, KRT17 (head and neck).</figcaption>
+    </figure>
+    <figure class="wide">
+      <img src="static/img/fig_enrichment.png" alt="Strongest MSigDB CGP association per cancer type, as minus log10 q-values." loading="lazy">
+      <figcaption>Strongest signature per cancer type, e.g. androgen response in prostate cancer, liver programmes in hepatic and bile-duct tumours, TGF-β-induced EMT in sarcoma. No random marker set of the same size reaches FDR&nbsp;&lt;&nbsp;0.05. Associations are hypotheses for follow-up, not causal evidence.</figcaption>
+    </figure>
+  </section>
+
+  <section aria-labelledby="bibtex-h" id="bibtex">
+    <h2 id="bibtex-h">BibTeX</h2>
+    <div class="bib">
+      <button type="button" class="copy" data-target="bibtex-code">Copy</button>
+      <pre><code id="bibtex-code">@article{peart2026pathwaytracing,
+  title   = {Prediction-to-Pathway Tracing: An Explainable Transformer for
+             Pan-Cancer Classification and Biomarker Discovery},
+  author  = {Peart, Keniel and Grundy, Joanna},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</code></pre>
+    </div>
+    <p class="small">Data: TCGA Research Network (https://www.cancer.gov/tcga), not redistributed. Gene sets: MSigDB C2 CGP (CC BY 4.0).</p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>© 2026 the authors.</p>
+</footer>
+
+<script>
+document.querySelectorAll("button.copy").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var t = document.getElementById(b.dataset.target).textContent;
+    try { navigator.clipboard.writeText(t).then(function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1500); }); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>
