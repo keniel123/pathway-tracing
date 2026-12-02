@@ -1,0 +1,118 @@
+{
+"ACC": [
+"MT-CO2"
+],
+"BLCA": [
+"MT-CO1"
+],
+"BRCA": [
+"MT-CO3"
+],
+"CESC": [
+"KRT17",
+"SFN",
+"MT-CO1"
+],
+"CHOL": [
+"TM4SF4"
+],
+"COAD": [
+"MT-CO2"
+],
+"DLBC": [
+"TMSB10"
+],
+"ESCA": [
+"MT-CO3"
+],
+"GBM": [
+"CLU",
+"MT-CO1"
+],
+"HNSC": [
+"KRT14"
+],
+"KICH": [
+"MT-CO1"
+],
+"KIRC": [
+"MT-CO3",
+"MT-CO1"
+],
+"KIRP": [
+"MT-CO2",
+"MT-CO1"
+],
+"LAML": [
+"MT-ND4L"
+],
+"LGG": [
+"MT-CO1"
+],
+"LIHC": [
+"ALB"
+],
+"LUAD": [
+"SFTPB"
+],
+"LUSC": [
+"FTL"
+],
+"MESO": [
+"ITLN1"
+],
+"OV": [
+"MT-CO3"
+],
+"PAAD": [
+"MT-CO1",
+"INS",
+"MT-CO3"
+],
+"PCPG": [
+"CHGA"
+],
+"PRAD": [
+"ACP3",
+"MSMB"
+],
+"READ": [
+"PSMA7",
+"RPL35",
+"PSMG1"
+],
+"SARC": [
+"COL3A1",
+"MT-CO2",
+"COL1A1",
+"MT-CO3"
+],
+"SKCM": [
+"PMEL"
+],
+"STAD": [
+"MT-CO3"
+],
+"TGCT": [
+"HLA-C",
+"MT-CO3",
+"TMSB10"
+],
+"THCA": [
+"TG"
+],
+"THYM": [
+"CCL25"
+],
+"UCEC": [
+"MT-CO1",
+"WFDC2"
+],
+"UCS": [
+"ANP32B",
+"RPL35"
+],
+"UVM": [
+"PMEL"
+]
+}

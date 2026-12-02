@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+data/
+weights/
+figures/
+results/**/attributions.npz
+results/**/gene_effect_scores.npy
+.pytest_cache/
+.DS_Store
