@@ -1,0 +1,70 @@
+{
+ "SVM (linear) | raw": {
+  "accuracy": 0.9301558752997602,
+  "mcc": 0.9270592369576889,
+  "macro_f1": 0.9013488013196718,
+  "weighted_recall": 0.9301558752997602,
+  "val_accuracy": 0.9315068493150684,
+  "components": 200,
+  "params": {
+   "C": 0.1
+  }
+ },
+ "Logistic regression | raw": {
+  "accuracy": 0.9313549160671463,
+  "mcc": 0.9282685045496472,
+  "macro_f1": 0.9055215198054509,
+  "weighted_recall": 0.9313549160671463,
+  "val_accuracy": 0.9297945205479452,
+  "components": 200,
+  "params": {
+   "C": 0.1
+  }
+ },
+ "Random forest | raw": {
+  "accuracy": 0.9169664268585132,
+  "mcc": 0.913315862377755,
+  "macro_f1": 0.8833281687662106,
+  "weighted_recall": 0.9169664268585132,
+  "val_accuracy": 0.910958904109589,
+  "components": 200,
+  "params": {
+   "n_estimators": 500,
+   "max_depth": 30
+  }
+ },
+ "SVM (linear) | log2": {
+  "accuracy": 0.9349520383693045,
+  "mcc": 0.9320860635675889,
+  "macro_f1": 0.9029123002005617,
+  "weighted_recall": 0.9349520383693045,
+  "val_accuracy": 0.9417808219178082,
+  "components": 100,
+  "params": {
+   "C": 0.1
+  }
+ },
+ "Logistic regression | log2": {
+  "accuracy": 0.9370503597122302,
+  "mcc": 0.9341686384225186,
+  "macro_f1": 0.9157598418779755,
+  "weighted_recall": 0.9370503597122302,
+  "val_accuracy": 0.9392123287671232,
+  "components": 200,
+  "params": {
+   "C": 0.1
+  }
+ },
+ "Random forest | log2": {
+  "accuracy": 0.9226618705035972,
+  "mcc": 0.9193369495537518,
+  "macro_f1": 0.8866345616295956,
+  "weighted_recall": 0.9226618705035972,
+  "val_accuracy": 0.9212328767123288,
+  "components": 200,
+  "params": {
+   "n_estimators": 500,
+   "max_depth": 30
+  }
+ }
+}

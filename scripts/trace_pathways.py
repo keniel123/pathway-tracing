@@ -17,7 +17,7 @@ from pathway_tracing.attribution import METHODS, gene_effect_scores  # noqa: E40
 from pathway_tracing.biology import (Enrichment, gene_function_links, known_biomarker_recovery,  # noqa: E402
                                      read_gmt, read_known_biomarkers, select_markers, specific_markers)
 from pathway_tracing.data import Dataset  # noqa: E402
-from pathway_tracing.model import load_checkpoint  # noqa: E402
+from pathway_tracing.model import load_checkpoint, prepare_input  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 ap = argparse.ArgumentParser()
@@ -44,6 +44,7 @@ os.makedirs(a.out, exist_ok=True)
 model, _ = load_checkpoint(a.ckpt)
 ds = Dataset(a.data)
 X, y = ds.split(a.split)
+X = prepare_input(X, model.cfg)
 C = len(ds.class_names)
 cache = os.path.join(a.out, "attributions.npz")
 if a.reuse and os.path.exists(cache):

@@ -7,3 +7,6 @@ results/**/attributions.npz
 results/**/gene_effect_scores.npy
 .pytest_cache/
 .DS_Store
+results/**/ig_scores.npy
+results/**/untrained_scores.npy
+results/**/lr_scores.npz

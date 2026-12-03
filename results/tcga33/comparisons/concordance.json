@@ -1,0 +1,380 @@
+{
+ "keywords": {
+  "ACC": "ADRENAL|ADRENOCORT",
+  "BLCA": "BLADDER|UROTHEL",
+  "BRCA": "BREAST|MAMMARY|ESTROGEN|ESR1|LUMINAL",
+  "CESC": "CERVI|HPV|SQUAMOUS|TP63|KERATINOCYTE",
+  "CHOL": "CHOLANGIO|BILE|BILIARY|LIVER|HEPAT",
+  "COAD": "COLON|COLORECTAL|INTESTIN|CRYPT",
+  "DLBC": "LYMPHOMA|B_CELL|BCELL|GERMINAL_CENTER|PLASMA",
+  "ESCA": "ESOPHAG|OESOPHAG|SQUAMOUS|GASTRIC",
+  "GBM": "GLIOMA|GLIOBLASTOMA|ASTROCYT|BRAIN|NEURAL|NEURON|GLIAL",
+  "HNSC": "HEAD_AND_NECK|HNSCC|SQUAMOUS|ORAL|KERATIN|EPIDERM",
+  "KICH": "KIDNEY|RENAL",
+  "KIRC": "KIDNEY|RENAL|HYPOXIA|VHL",
+  "KIRP": "KIDNEY|RENAL",
+  "LAML": "LEUKEMIA|AML|MYELOID|NEUTROPHIL|HEMATOP|MONOCYT",
+  "LGG": "GLIOMA|GLIOBLASTOMA|ASTROCYT|BRAIN|NEURAL|NEURON|GLIAL|OLIGODEND",
+  "LIHC": "LIVER|HEPAT",
+  "LUAD": "LUNG|SURFACTANT|ALVEOL|AIRWAY",
+  "LUSC": "LUNG|SQUAMOUS|AIRWAY",
+  "MESO": "MESOTHELI|PLEURA",
+  "OV": "OVAR",
+  "PAAD": "PANCREA|ISLET|BETA_CELL|ACINAR",
+  "PCPG": "PHEOCHROMO|PARAGANGL|NEUROENDOCRINE|ADRENAL|CHROMAFFIN|NEUROBLASTOMA",
+  "PRAD": "PROSTATE|ANDROGEN",
+  "READ": "COLON|COLORECTAL|INTESTIN|RECT|CRYPT",
+  "SARC": "SARCOMA|MESENCHYM|FIBROBLAST|EMT|STROMA|TGFB|MYOFIBRO",
+  "SKCM": "MELANOMA|MELANOCYT",
+  "STAD": "GASTRIC|STOMACH",
+  "TGCT": "GERM_CELL|TESTI|SEMINOMA|EMBRYONIC_STEM|PLURIPOT|ES_CELL",
+  "THCA": "THYROID",
+  "THYM": "THYM|T_CELL|TCELL",
+  "UCEC": "ENDOMETRI|UTER",
+  "UCS": "ENDOMETRI|UTER|SARCOMA|MESENCHYM|EMT",
+  "UVM": "MELANOMA|MELANOCYT|UVEAL"
+ },
+ "matchable_signatures": {
+  "ACC": 6,
+  "BLCA": 12,
+  "BRCA": 190,
+  "CESC": 20,
+  "CHOL": 142,
+  "COAD": 34,
+  "DLBC": 35,
+  "ESCA": 21,
+  "GBM": 57,
+  "HNSC": 42,
+  "KICH": 18,
+  "KIRC": 65,
+  "KIRP": 18,
+  "LAML": 129,
+  "LGG": 65,
+  "LIHC": 138,
+  "LUAD": 51,
+  "LUSC": 50,
+  "MESO": 11,
+  "OV": 14,
+  "PAAD": 23,
+  "PCPG": 6,
+  "PRAD": 49,
+  "READ": 47,
+  "SARC": 79,
+  "SKCM": 8,
+  "STAD": 8,
+  "TGCT": 20,
+  "THCA": 25,
+  "THYM": 11,
+  "UCEC": 10,
+  "UCS": 40,
+  "UVM": 8
+ },
+ "markers (threshold 0.5, filtered)": {
+  "assoc": 54,
+  "concordant": 11,
+  "concordant_fraction": 0.2037037037037037,
+  "concordant_classes": [
+   "CESC",
+   "CHOL",
+   "GBM",
+   "LIHC",
+   "PRAD",
+   "SARC"
+  ],
+  "null_concordant_mean": 0.1,
+  "null_concordant_p95": 1.0,
+  "p": 0.0196078431372549,
+  "pairs": [
+   [
+    "CESC",
+    "SCHAVOLT_TARGETS_OF_TP53_AND_TP63",
+    0.03039751606883223
+   ],
+   [
+    "CHOL",
+    "HSIAO_LIVER_SPECIFIC_GENES",
+    0.022352102991174752
+   ],
+   [
+    "CHOL",
+    "OISHI_CHOLANGIOMA_STEM_CELL_LIKE_UP",
+    0.04208352059615206
+   ],
+   [
+    "GBM",
+    "COLIN_PILOCYTIC_ASTROCYTOMA_VS_GLIOBLASTOMA_DN",
+    0.03039751606883223
+   ],
+   [
+    "LIHC",
+    "LIU_LIVER_CANCER",
+    0.012077748665786096
+   ],
+   [
+    "PRAD",
+    "NELSON_RESPONSE_TO_ANDROGEN_UP",
+    0.008247657863397569
+   ],
+   [
+    "PRAD",
+    "YEGNASUBRAMANIAN_PROSTATE_CANCER",
+    0.018593106561163336
+   ],
+   [
+    "SARC",
+    "FOROUTAN_INTEGRATED_TGFB_EMT_UP",
+    0.0005286568468944816
+   ],
+   [
+    "SARC",
+    "FOROUTAN_PRODRANK_TGFB_EMT_UP",
+    0.03481486655056305
+   ],
+   [
+    "SARC",
+    "FOROUTAN_TGFB_EMT_UP",
+    0.0015175474719168825
+   ],
+   [
+    "SARC",
+    "ZHONG_SECRETOME_OF_LUNG_CANCER_AND_FIBROBLAST",
+    0.018593106561163336
+   ]
+  ]
+ },
+ "matched_differential_expression": {
+  "assoc": 4,
+  "concordant": 1,
+  "concordant_fraction": 0.25,
+  "concordant_classes": [
+   "READ"
+  ],
+  "null_concordant_mean": 0.0,
+  "null_concordant_p95": 0.0,
+  "p": 0.0196078431372549,
+  "pairs": [
+   [
+    "READ",
+    "WATANABE_COLON_CANCER_MSI_VS_MSS_DN",
+    9.388888466635704e-06
+   ]
+  ]
+ },
+ "matched_gradient_x_input": {
+  "assoc": 33,
+  "concordant": 5,
+  "concordant_fraction": 0.15151515151515152,
+  "concordant_classes": [
+   "CESC",
+   "GBM",
+   "LIHC",
+   "PRAD"
+  ],
+  "null_concordant_mean": 0.18,
+  "null_concordant_p95": 1.0,
+  "p": 0.0196078431372549,
+  "pairs": [
+   [
+    "CESC",
+    "SCHAVOLT_TARGETS_OF_TP53_AND_TP63",
+    0.04357232213246894
+   ],
+   [
+    "GBM",
+    "COLIN_PILOCYTIC_ASTROCYTOMA_VS_GLIOBLASTOMA_DN",
+    0.04357232213246894
+   ],
+   [
+    "LIHC",
+    "LIU_LIVER_CANCER",
+    0.02243010466503132
+   ],
+   [
+    "PRAD",
+    "NELSON_RESPONSE_TO_ANDROGEN_UP",
+    0.018173400976025236
+   ],
+   [
+    "PRAD",
+    "YEGNASUBRAMANIAN_PROSTATE_CANCER",
+    0.028332352855106036
+   ]
+  ]
+ },
+ "matched_gradient_x_input_untrained_network": {
+  "assoc": 117,
+  "concordant": 9,
+  "concordant_fraction": 0.07692307692307693,
+  "concordant_classes": [
+   "CESC",
+   "GBM",
+   "READ",
+   "SARC",
+   "TGCT"
+  ],
+  "null_concordant_mean": 0.42,
+  "null_concordant_p95": 2.0,
+  "p": 0.0196078431372549,
+  "pairs": [
+   [
+    "CESC",
+    "DARWICHE_SQUAMOUS_CELL_CARCINOMA_UP",
+    0.0007453206567589486
+   ],
+   [
+    "GBM",
+    "CHESLER_BRAIN_HIGHEST_EXPRESSION",
+    0.026211389725239467
+   ],
+   [
+    "READ",
+    "TIEN_INTESTINE_PROBIOTICS_24HR_DN",
+    1.494494365867256e-06
+   ],
+   [
+    "READ",
+    "TIEN_INTESTINE_PROBIOTICS_2HR_UP",
+    0.010049095328504266
+   ],
+   [
+    "READ",
+    "TIEN_INTESTINE_PROBIOTICS_6HR_UP",
+    7.93147939965411e-07
+   ],
+   [
+    "SARC",
+    "FOROUTAN_INTEGRATED_TGFB_EMT_UP",
+    0.0085658705083816
+   ],
+   [
+    "SARC",
+    "FOROUTAN_TGFB_EMT_UP",
+    0.021110654344708497
+   ],
+   [
+    "SARC",
+    "ZHONG_SECRETOME_OF_LUNG_CANCER_AND_FIBROBLAST",
+    0.01057677947454346
+   ],
+   [
+    "TGCT",
+    "TIEN_INTESTINE_PROBIOTICS_6HR_UP",
+    0.0023596941605909024
+   ]
+  ]
+ },
+ "matched_integrated_gradients": {
+  "assoc": 52,
+  "concordant": 9,
+  "concordant_fraction": 0.17307692307692307,
+  "concordant_classes": [
+   "CESC",
+   "CHOL",
+   "COAD",
+   "GBM",
+   "LIHC",
+   "PRAD",
+   "READ"
+  ],
+  "null_concordant_mean": 0.1,
+  "null_concordant_p95": 1.0,
+  "p": 0.0196078431372549,
+  "pairs": [
+   [
+    "CESC",
+    "SCHAVOLT_TARGETS_OF_TP53_AND_TP63",
+    0.03225770034384294
+   ],
+   [
+    "CHOL",
+    "HSIAO_LIVER_SPECIFIC_GENES",
+    0.023222594513426027
+   ],
+   [
+    "COAD",
+    "TIEN_INTESTINE_PROBIOTICS_6HR_UP",
+    0.003593126737105253
+   ],
+   [
+    "GBM",
+    "COLIN_PILOCYTIC_ASTROCYTOMA_VS_GLIOBLASTOMA_DN",
+    0.03229620517808387
+   ],
+   [
+    "LIHC",
+    "LIU_LIVER_CANCER",
+    0.015701073265521927
+   ],
+   [
+    "PRAD",
+    "NELSON_RESPONSE_TO_ANDROGEN_UP",
+    0.01211560065068349
+   ],
+   [
+    "PRAD",
+    "YEGNASUBRAMANIAN_PROSTATE_CANCER",
+    0.02098905443699931
+   ],
+   [
+    "READ",
+    "TIEN_INTESTINE_PROBIOTICS_24HR_DN",
+    0.016659581059749337
+   ],
+   [
+    "READ",
+    "TIEN_INTESTINE_PROBIOTICS_6HR_UP",
+    0.005347353568642394
+   ]
+  ]
+ },
+ "matched_mean_expression": {
+  "assoc": 104,
+  "concordant": 5,
+  "concordant_fraction": 0.04807692307692308,
+  "concordant_classes": [
+   "CESC",
+   "GBM",
+   "READ"
+  ],
+  "null_concordant_mean": 0.26,
+  "null_concordant_p95": 2.0,
+  "p": 0.0196078431372549,
+  "pairs": [
+   [
+    "CESC",
+    "DARWICHE_SQUAMOUS_CELL_CARCINOMA_UP",
+    0.019381718417755336
+   ],
+   [
+    "GBM",
+    "CHESLER_BRAIN_HIGHEST_EXPRESSION",
+    0.028986713343206
+   ],
+   [
+    "READ",
+    "TIEN_INTESTINE_PROBIOTICS_24HR_DN",
+    2.527419857412579e-08
+   ],
+   [
+    "READ",
+    "TIEN_INTESTINE_PROBIOTICS_2HR_UP",
+    0.00032393141815471546
+   ],
+   [
+    "READ",
+    "TIEN_INTESTINE_PROBIOTICS_6HR_UP",
+    4.410776365952986e-09
+   ]
+  ]
+ },
+ "matched_saliency": {
+  "assoc": 0,
+  "concordant": 0,
+  "concordant_fraction": 0.0,
+  "concordant_classes": [],
+  "null_concordant_mean": 0.0,
+  "null_concordant_p95": 0.0,
+  "p": 1.0,
+  "pairs": []
+ }
+}

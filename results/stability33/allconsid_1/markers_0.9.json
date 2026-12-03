@@ -1,0 +1,75 @@
+{
+"ACC": [],
+"BLCA": [
+"S100A6"
+],
+"BRCA": [],
+"CESC": [
+"HSPB1"
+],
+"CHOL": [
+"CRP",
+"TM4SF4"
+],
+"COAD": [
+"PSMA7"
+],
+"DLBC": [
+"RPS12",
+"IGKC"
+],
+"ESCA": [],
+"GBM": [
+"TUBA1A"
+],
+"HNSC": [
+"KRT6B"
+],
+"KICH": [],
+"KIRC": [],
+"KIRP": [],
+"LAML": [],
+"LGG": [],
+"LIHC": [
+"APOA2"
+],
+"LUAD": [
+"SFTPB"
+],
+"LUSC": [],
+"MESO": [
+"UPK3B"
+],
+"OV": [],
+"PAAD": [],
+"PCPG": [
+"CHGA"
+],
+"PRAD": [],
+"READ": [
+"PSMA7"
+],
+"SARC": [
+"SPARC",
+"LGALS1"
+],
+"SKCM": [
+"PMEL"
+],
+"STAD": [],
+"TGCT": [
+"RPS18",
+"GAPDH"
+],
+"THCA": [
+"TG"
+],
+"THYM": [],
+"UCEC": [
+"WFDC2"
+],
+"UCS": [
+"RPS12"
+],
+"UVM": []
+}

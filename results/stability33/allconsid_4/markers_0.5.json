@@ -1,0 +1,228 @@
+{
+"ACC": [],
+"BLCA": [],
+"BRCA": [
+"KRT19",
+"GNAS",
+"MGP",
+"CRABP2",
+"MEMO1P1",
+"GDI2",
+"IGFBP4",
+"CYP4F23P"
+],
+"CESC": [
+"KRT5",
+"HSPB1",
+"SFN",
+"CSTA",
+"KRT17"
+],
+"CHOL": [
+"CRP",
+"TM4SF4",
+"C3",
+"KRT18",
+"KRT8",
+"APCS"
+],
+"COAD": [
+"CEACAM5",
+"ITM2C",
+"CDH17",
+"RPL12",
+"TMBIM1",
+"TFF3",
+"OLFM4"
+],
+"DLBC": [
+"TMSB4X",
+"CTSZ",
+"HLA-DRA",
+"LAPTM5",
+"CD74",
+"BATF",
+"PSMA7",
+"HLA-DRB1",
+"ATP5F1B",
+"RPL13",
+"RPS4X",
+"RPS19",
+"RPLP2",
+"HLA-B",
+"RPL21",
+"GAPDH",
+"RPS2",
+"GRK2",
+"GDI2",
+"SRP14",
+"AC074131.1",
+"PTGES3"
+],
+"ESCA": [
+"JUP",
+"DDX21",
+"PPDPF",
+"COX7CP1"
+],
+"GBM": [
+"GFAP",
+"TUBA1A"
+],
+"HNSC": [
+"KRT5",
+"KRT14",
+"SFN",
+"S100A9",
+"KRT17"
+],
+"KICH": [],
+"KIRC": [
+"NDUFA4L2",
+"ITM2B",
+"ATP1B1",
+"ZFP36L1",
+"SPP1",
+"RBP5",
+"IGFBP3",
+"ZNF888",
+"MDH2",
+"SLC6A8",
+"RN7SL138P",
+"CRIP2"
+],
+"KIRP": [],
+"LAML": [],
+"LGG": [
+"GFAP"
+],
+"LIHC": [
+"APOA2",
+"ALB",
+"SERPINC1"
+],
+"LUAD": [
+"SFTPB",
+"SFTPA2"
+],
+"LUSC": [
+"KRT17",
+"GAPDH"
+],
+"MESO": [
+"ITLN1",
+"UPK3B",
+"TM4SF1",
+"COL1A1",
+"KRT19"
+],
+"OV": [],
+"PAAD": [
+"INS",
+"SFRP2",
+"IGFBP7",
+"OLFM4",
+"PRDX5",
+"SPINK1",
+"PRSS1",
+"ACTB",
+"GSTP1",
+"KRT19",
+"PRSS2",
+"MMP7",
+"LCN2",
+"AP005233.2",
+"CRIP2",
+"TMSB4X"
+],
+"PCPG": [
+"CHGA"
+],
+"PRAD": [
+"KLK3",
+"RPS11"
+],
+"READ": [
+"CDH17",
+"ID1",
+"CEACAM5",
+"AC108865.1",
+"CKB",
+"XRCC5",
+"ITM2C",
+"AC091179.1",
+"TMBIM1",
+"SLC9A8",
+"FTH1",
+"ZNF888",
+"PHGR1",
+"ROMO1",
+"LGALS3",
+"TRIM31-AS1"
+],
+"SARC": [
+"COL1A1",
+"BGN",
+"COL6A2",
+"SPARC",
+"A2M",
+"PSMB4"
+],
+"SKCM": [
+"PMEL",
+"VIM",
+"CD63",
+"AEBP1",
+"APOE",
+"APOD",
+"GSTP1",
+"GPX4"
+],
+"STAD": [],
+"TGCT": [
+"NDN",
+"TPI1",
+"TTC3",
+"RPS4X",
+"TRIM28",
+"BMS1P8",
+"IGHG1",
+"RPS18",
+"HMGA1",
+"RPS2"
+],
+"THCA": [
+"TG",
+"CTSB",
+"CLU",
+"PTCSC3"
+],
+"THYM": [
+"S100A14",
+"CCL25",
+"TRBC2",
+"ARHGDIB",
+"PLTP",
+"RPL8",
+"PAX1"
+],
+"UCEC": [
+"FAU"
+],
+"UCS": [
+"RPL41P1",
+"PSMB4",
+"AC090498.1",
+"FAU",
+"CRABP2",
+"ATP5F1B",
+"RPS27",
+"PSMD4",
+"PTMS",
+"RPL7A",
+"MAGED2"
+],
+"UVM": [
+"PMEL"
+]
+}

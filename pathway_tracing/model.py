@@ -37,6 +37,17 @@ class ModelConfig:
     heads: int = 4
     layers: int = 1
     dropout: float = 0.3
+    log_input: bool = False   # inputs are log2(FPKM + 1); see prepare_input
+
+
+def prepare_input(X, cfg: "ModelConfig"):
+    """Apply the input transform a checkpoint was trained with (numpy or torch)."""
+    if not cfg.log_input:
+        return X
+    if isinstance(X, torch.Tensor):
+        return torch.log2(X.clamp_min(0) + 1)
+    import numpy as np
+    return np.log2(np.clip(X, 0, None) + 1).astype(np.float32)
 
 
 class ConvFeatures(nn.Module):

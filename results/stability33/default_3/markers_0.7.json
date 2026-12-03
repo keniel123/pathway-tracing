@@ -1,0 +1,99 @@
+{
+"ACC": [
+"DLK1"
+],
+"BLCA": [
+"S100P"
+],
+"BRCA": [
+"XBP1",
+"MGP",
+"AZGP1"
+],
+"CESC": [
+"KRT17",
+"SFN"
+],
+"CHOL": [
+"TM4SF4"
+],
+"COAD": [],
+"DLBC": [
+"IGKC",
+"TMSB10",
+"ACTG1",
+"HLA-DRA"
+],
+"ESCA": [],
+"GBM": [
+"CLU",
+"TUBA1A"
+],
+"HNSC": [
+"KRT14",
+"S100A9"
+],
+"KICH": [],
+"KIRC": [],
+"KIRP": [],
+"LAML": [],
+"LGG": [
+"GFAP",
+"CLU"
+],
+"LIHC": [
+"ALB"
+],
+"LUAD": [
+"SFTPB",
+"SLC34A2"
+],
+"LUSC": [],
+"MESO": [
+"UPK3B",
+"ITLN1",
+"TM4SF1"
+],
+"OV": [
+"FTH1"
+],
+"PAAD": [
+"INS",
+"PRSS2"
+],
+"PCPG": [
+"CHGA"
+],
+"PRAD": [
+"KLK3",
+"MSMB",
+"KLK2"
+],
+"READ": [
+"ACTG1"
+],
+"SARC": [
+"COL3A1",
+"ACTB"
+],
+"SKCM": [
+"PMEL"
+],
+"STAD": [],
+"TGCT": [],
+"THCA": [
+"TG"
+],
+"THYM": [
+"CCL25"
+],
+"UCEC": [
+"WFDC2"
+],
+"UCS": [
+"TMSB10"
+],
+"UVM": [
+"PMEL"
+]
+}

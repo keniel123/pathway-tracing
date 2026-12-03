@@ -1,0 +1,219 @@
+{
+"ACC": [
+"CYP21A2",
+"MRFAP1"
+],
+"BLCA": [
+"AL158206.1",
+"S100P",
+"TMSB4X"
+],
+"BRCA": [
+"AZGP1"
+],
+"CESC": [
+"AC008875.3",
+"C2CD4D-AS1",
+"PSMB7",
+"RN7SL1",
+"HLA-A",
+"AL354766.2",
+"TCAM1P",
+"PLP2",
+"UBA1",
+"KRT18"
+],
+"CHOL": [
+"SSR4",
+"ALB",
+"SCTR-AS1",
+"NQO1",
+"HSD17B11",
+"AC010547.2",
+"OAF",
+"SERPINA1",
+"OR2I1P"
+],
+"COAD": [
+"CCT4",
+"CEACAM5",
+"CLTB",
+"RPS11"
+],
+"DLBC": [
+"SAT1"
+],
+"ESCA": [
+"SPRR2A",
+"AC138305.3",
+"AL928646.1",
+"MMP1"
+],
+"GBM": [
+"ATP6V0E2",
+"RPL5P34",
+"AL691432.2",
+"LINC00205",
+"MLLT11",
+"TREM2",
+"SMKR1",
+"MRPS26",
+"AC105942.1",
+"SYT11"
+],
+"HNSC": [
+"MMP1",
+"SPRR2A"
+],
+"KICH": [
+"EEF2",
+"GPX3"
+],
+"KIRC": [
+"DUSP1",
+"CAPNS1"
+],
+"KIRP": [
+"CYS1"
+],
+"LAML": [
+"GAPDHP61",
+"Y_RNA",
+"FBXW8",
+"RPS8"
+],
+"LGG": [
+"AUXG01000058.1",
+"TAFA5",
+"LMO4",
+"PCDHGC4",
+"PCDHGC3",
+"NACC1",
+"BCYRN1",
+"ADIPOR2",
+"RASL10B",
+"IFITM10"
+],
+"LIHC": [
+"ALB",
+"AGT",
+"SERPINC1"
+],
+"LUAD": [
+"KRT18",
+"CD74",
+"RPS29P11",
+"RPL41",
+"CITED2"
+],
+"LUSC": [
+"MMP1",
+"SPRR2A",
+"KRT6A",
+"RN7SL1",
+"CCL18",
+"SNX3"
+],
+"MESO": [
+"KRT19",
+"KRT8",
+"ADAMTS15",
+"UPK3B",
+"TM4SF1",
+"MRFAP1",
+"SNX3"
+],
+"OV": [
+"SCX",
+"RPL41",
+"RPS29P11",
+"EEF2",
+"AL928646.1",
+"RPS18",
+"AC022509.3",
+"BCAM",
+"CITED2",
+"BX571818.1"
+],
+"PAAD": [
+"INS"
+],
+"PCPG": [
+"MRFAP1",
+"UCHL1",
+"GPX3",
+"DLK1",
+"INS"
+],
+"PRAD": [
+"AC091179.1"
+],
+"READ": [
+"AC091179.1",
+"CEACAM5",
+"AC108865.1",
+"CCT4"
+],
+"SARC": [
+"MAFB",
+"LMO4",
+"RPL38",
+"COL1A2"
+],
+"SKCM": [
+"PMEL",
+"CD44",
+"MLANA"
+],
+"STAD": [
+"AC138305.3",
+"RPS18",
+"KRT8"
+],
+"TGCT": [
+"L1TD1",
+"PCAT14"
+],
+"THCA": [
+"EEF2",
+"DUSP1"
+],
+"THYM": [
+"AL132857.1",
+"CD74",
+"TCF7",
+"AC078864.1",
+"RPS11",
+"CLTB",
+"AATBC"
+],
+"UCEC": [
+"SMIM22",
+"KRT18",
+"HLA-A",
+"EMX2OS",
+"KRT8",
+"GTPBP6",
+"TSC22D4",
+"AC112497.2"
+],
+"UCS": [
+"COX6B1",
+"RPS24",
+"SF3B3",
+"GTPBP6",
+"PRAME",
+"TRIL",
+"AC112497.2",
+"EMX2OS",
+"RPS3AP6",
+"MRPS26",
+"SCX",
+"RPL13AP20"
+],
+"UVM": [
+"PMEL",
+"MLANA",
+"CD44"
+]
+}

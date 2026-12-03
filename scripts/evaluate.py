@@ -15,7 +15,7 @@ from sklearn.metrics import (accuracy_score, confusion_matrix, matthews_corrcoef
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from pathway_tracing.data import Dataset  # noqa: E402
-from pathway_tracing.model import load_checkpoint, load_legacy_state_dict  # noqa: E402
+from pathway_tracing.model import load_checkpoint, load_legacy_state_dict, prepare_input  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--ckpt", required=True, help="release checkpoint, or a legacy .pth (auto-detected)")
@@ -28,7 +28,8 @@ a = ap.parse_args()
 raw = torch.load(a.ckpt, map_location="cpu", weights_only=False)
 model = load_legacy_state_dict(raw) if "config" not in raw else load_checkpoint(a.ckpt)[0]
 ds = Dataset(a.data)
-X, y = ds.split(a.split, drop_nan=False)
+X, y = ds.split(a.split)  # the one sample with missing values is excluded, as everywhere else
+X = prepare_input(X, model.cfg)
 dev = "cuda" if torch.cuda.is_available() else "cpu"
 model.to(dev).eval()
 probs = []

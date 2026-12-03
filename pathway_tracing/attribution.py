@@ -19,21 +19,38 @@ from __future__ import annotations
 import numpy as np
 import torch
 
-METHODS = ("saliency", "grad_x_input")
+METHODS = ("saliency", "grad_x_input", "integrated_gradients")
 
 
-def attribute(model, x: torch.Tensor, method: str = "grad_x_input", target: str = "logit"):
+def attribute(model, x: torch.Tensor, method: str = "grad_x_input", target: str = "logit",
+              target_class: torch.Tensor | None = None, ig_steps: int = 32):
     """x: (B, G). Returns (attr (B, G) max-normalised per row, predicted class (B,)).
 
     target="logit" differentiates the predicted-class logit; target="prob" differentiates its
     softmax probability, as the original evaluation code did (its model returned softmax
-    outputs in eval mode)."""
-    x = x.clone().requires_grad_(True)
-    logits = model(x)
-    pred = logits.argmax(1)
-    out = torch.softmax(logits, 1) if target == "prob" else logits
-    out.gather(1, pred[:, None]).sum().backward()
-    g = x.grad.abs() if method == "saliency" else (x.grad * x).abs()
+    outputs in eval mode). ``target_class`` explains a given class (e.g. the true label)
+    instead of the predicted one. ``integrated_gradients`` uses a zero baseline and
+    ``ig_steps`` Riemann steps (Sundararajan et al., 2017).
+    """
+    with torch.no_grad():
+        pred = model(x).argmax(1)
+    cls = pred if target_class is None else target_class.to(x.device)
+
+    def grad_at(inp):
+        inp = inp.clone().requires_grad_(True)
+        logits = model(inp)
+        out = torch.softmax(logits, 1) if target == "prob" else logits
+        out.gather(1, cls[:, None]).sum().backward()
+        return inp.grad
+
+    if method == "integrated_gradients":
+        total = torch.zeros_like(x)
+        for k in range(1, ig_steps + 1):
+            total += grad_at(x * (k / ig_steps))
+        g = (x * total / ig_steps).abs()
+    else:
+        grad = grad_at(x)
+        g = grad.abs() if method == "saliency" else (grad * x).abs()
     g = g.detach()
     peak = g.amax(1, keepdim=True)
     g = torch.where(peak > 0, g / peak.clamp_min(1e-30), torch.zeros_like(g))

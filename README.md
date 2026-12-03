@@ -1,7 +1,6 @@
 # Prediction-to-Pathway Tracing
 
-**An explainable transformer for pan-cancer classification, with a statistically controlled
-trace from each prediction to genes and pathways.**
+**Explainable pan-cancer classification and biological interpretation of transcriptomic profiles.**
 
 Keniel Peart, Joanna Grundy — University of Southampton
 
@@ -9,31 +8,47 @@ Keniel Peart, Joanna Grundy — University of Southampton
 
 <p align="center"><img src="docs/fig_pipeline.png" width="95%"></p>
 
-A 1D-convolution + self-attention classifier reads all **60,660 genes** of a TCGA RNA-seq
-profile and predicts one of **33 tumour types** (93.1% test accuracy, MCC 0.928, macro AUC
-0.994), or 33 types plus normal tissue (93.6%, MCC 0.933). Each prediction is traced with
-**gradient×input** attributions, averaged per tumour type into a type × gene evidence matrix;
-class-specific marker genes are tested for enrichment in 3,384 **MSigDB CGP** signatures with
-Benjamini–Hochberg correction and **size-matched random gene-set controls**.
+Do gene-level explanations of a pan-cancer classifier identify biologically relevant
+signatures, and how does the attribution method affect that evaluation? A 1D-convolution + self-attention
+classifier reads all **60,660 genes** of a TCGA RNA-seq profile and predicts one of **33 tumour
+types** (93.1% test accuracy, MCC 0.928) or 33 types plus normal tissue (93.6%, MCC 0.933).
+Tuned linear models on principal components of log2 expression reach 93.7% on both tasks, so the
+network is the object of the attribution analysis, not a more accurate classifier.
+Per-sample attributions are averaged into tumour-type marker genes, tested for enrichment in 3,384
+**MSigDB CGP** signatures, and compared at equal list size with **expression-matched random genes**,
+mean- and differential-expression rankings, and the same attribution on **untrained networks**,
+and tested for faithfulness by replacing the selected genes.
 
-The markers are canonical lineage genes — KLK3/KLK2/MSMB/ACP3 (prostate), ALB/APOA2 (liver),
-TG (thyroid), SFTPB (lung adenocarcinoma), PMEL (melanoma), KRT14/KRT17 (head & neck),
-CHGA (PCPG) — and give 54 cancer-type–signature associations at FDR < 0.05 (60 with normal
-tissue) against none for random gene sets, including androgen response in prostate cancer,
-liver programmes in hepatic tumours and TGF-β/EMT in sarcoma.
+Main findings (Task A):
 
-**Design ablation** (Task A, threshold 0.5, same filter and controls):
+* **Gradient×input** and **integrated gradients** recover tissue-of-origin genes (KLK3/MSMB/ACP3 in
+  prostate, ALB/APOA2 in liver, TG in thyroid, SFTPB in lung adenocarcinoma, PMEL in melanoma,
+  KRT14/KRT17 in head and neck, CHGA in PCPG). The gradient×input markers give 54 signature
+  associations at FDR < 0.05, against 14.9 expected from expression-matched random genes
+  (nearest-expression-rank rule). **Plain saliency** gives none, also on log2 input.
+* **Enrichment does not identify the trained model.** With the same specificity filter applied to
+  every ranking, gradient×input on untrained networks (144 associations, mean of ten seeds) and a
+  mean-expression ranking (156) also exceed their expression-matched nulls, including type-specific
+  and tissue-concordant associations such as the prostate androgen-response signature.
+* **Perturbation does.** With rankings computed on validation samples, replacing the ten top-ranked
+  genes per type in test samples lowers the classification
+  margin by 28.6 logits for gradient×input and 29.3 for integrated gradients, against 19.9 for an
+  untrained network, 17.1 for mean expression, 11.4 for differential expression and < 1 for
+  saliency and expression-matched random genes.
+* **The explanations depend on the model.** Ten trained checkpoints share about a fifth of their
+  class–marker pairs (mean Jaccard 0.20), and retraining from another random seed changes the lists
+  about as much (0.23). One of four retrained seeds, the gradient×input markers of a log2-input model
+  and a linear baseline do not exceed the expression-matched null. The recurring genes are lineage markers: the explanations mainly
+  recover **tissue identity**.
 
-| Attribution | Aggregation | Markers | Known genes (random) | FDR < 0.05 (random) |
+| Ranking (matched size, 101 genes, same filter) | Unique to one type | Associations (expr.-matched null) | Tissue-concordant | Margin drop, top 10 |
 |---|---|---|---|---|
-| Saliency | per-sample union | 8,784 | 28 (48.3) | 0 (0) |
-| Saliency | class mean | 1,132 | 3 (2.7) | 0 (0.02) |
-| Gradient×input | per-sample union | 1,524 | 69 (60.1) | 425 (0.03) |
-| **Gradient×input** | **class mean** (used) | **88** | **6 (2.5)** | **54 (0)** |
-
-The aggregation rule sets how many markers are kept; the attribution rule decides whether they
-carry signal. On un-logged FPKM, plain saliency favours barely expressed transcripts and its
-markers are indistinguishable from random gene sets. See the paper for details and caveats.
+| Gradient×input markers (used) | 74% | 54 (14.9) | 11 | 28.6 |
+| Integrated gradients | 72% | 109 (25.1) | 14 | 29.3 |
+| Saliency | 68% | 0 (0) | 0 | 0.2 |
+| Gradient×input, untrained network | 50% | 141 (69.6) | 13 | 19.9 |
+| Mean expression | 50% | 156 (72.2) | 14 | 17.1 |
+| Differential expression | 90% | 4 (0.5) | 1 | 11.4 |
 
 ## Install
 
@@ -56,7 +71,8 @@ TCGA data are public at the [GDC portal](https://portal.gdc.cancer.gov); we do n
 python scripts/prepare_data.py --csv all_types_fpkm.csv --out data/tcga33_fpkm.npz
 ```
 
-This reproduces the paper's stratified split exactly (49/21/30: 5,091 / 2,182 / 3,118 samples).
+This reproduces the paper's stratified split exactly (49/21/30: 5,091 / 2,181 / 3,118 samples; one
+sample with missing values falls in the validation split and is excluded).
 
 ## Reproduce the paper
 
@@ -73,15 +89,30 @@ for m in saliency grad_x_input; do for r in class_mean sample_union; do         
 
 python scripts/paper_analyses.py --ckpt $W --data $D \
     --trace results/tcga33/grad_x_input_class_mean --out results/tcga33/analyses         # t-SNE, discrimination, case study
+python scripts/baselines.py --data $D --out results/baselines_tcga33.json                  # PCA + SVM / LR / RF
+
+python scripts/compare_methods.py --ckpt $W --data $D --main results/tcga33/grad_x_input_class_mean \
+    --saliency results/tcga33/saliency_class_mean --out results/tcga33/comparisons       # rankings at equal size
+python scripts/compare_followup.py --data $D --cmp results/tcga33/comparisons \
+    --main results/tcga33/grad_x_input_class_mean --out results/tcga33/comparisons/followup.json
+python scripts/tissue_concordance.py --data $D --cmp results/tcga33/comparisons \
+    --main results/tcga33/grad_x_input_class_mean --out results/tcga33/comparisons/concordance.json
+
+for f in weights/grid33/*.pt; do      # stability over the 10 Task A grid checkpoints (converted with convert_legacy_checkpoint.py)
+  python scripts/trace_pathways.py --ckpt $f --data $D --method grad_x_input \
+      --out results/stability33/$(basename $f .pt); done
+python scripts/stability.py --runs results/stability33/* --out results/tcga33/stability.json
+
 python scripts/make_figures.py --results results/tcga33 --out figures
 python scripts/make_paper_figures.py --results results --out figures
+python scripts/make_revision_figures.py --results results --out figures
 ```
 
 The same commands with `weights/gene_transformer_tcga34_normal.pt` and the cancer-plus-normal cache
 (`all_types_with_normal_fpkm.csv`) reproduce the 34-class results in `results/tcga34/`. The
-model-size grid (`results/grid/`) is produced by `evaluate.py` on each of the 20 original
-checkpoints. The classical baselines, split-strategy, cross-validation and FPKM/TPM comparisons in
-the paper were run with the original implementation of the training code.
+model-size grid (`results/grid/`) is produced by `evaluate.py` on each of the ten original
+checkpoints per task. The split-strategy, cross-validation and FPKM/TPM comparisons in the appendix
+of the paper were run with the original implementation of the training code.
 
 Each tracing run writes `summary.json` (marker counts, known-gene recovery with its null,
 enrichment counts with the random control, top genes per class), `markers_<t>.json` and the full
@@ -124,10 +155,11 @@ accuracy, 0.930725, exactly).
 pathway_tracing/
   model.py         classifier (conv compression -> self-attention -> MLP head), checkpoint I/O
   data.py          TCGA CSV loader and the paper's split
-  attribution.py   saliency / gradient×input, class gene-effect scores
+  attribution.py   saliency / gradient×input / integrated gradients, class gene-effect scores
   biology.py       markers, specificity filter, known-gene check, CGP enrichment, random controls
-scripts/           prepare_data, train, evaluate, trace_pathways, paper_analyses, make_figures,
-                   make_paper_figures, convert_legacy_checkpoint, download_weights
+scripts/           prepare_data, train, evaluate, baselines, trace_pathways, compare_methods,
+                   compare_followup, tissue_concordance, stability, paper_analyses, make_*figures,
+                   convert_legacy_checkpoint, download_weights
 resources/         MSigDB C2 CGP gene sets (3,384) and per-type frequently mutated TCGA genes
 results/tcga33/    all outputs used in the paper
 ```
@@ -135,7 +167,9 @@ results/tcga33/    all outputs used in the paper
 ## Notes and limitations
 
 * The model reads **un-logged FPKM**; feed it data in the same units.
-* Attributions describe what this model relies on — mostly tissue identity — not causal biology.
+* Attributions describe what this model relies on, which is mostly tissue identity, not causal biology.
+* Compare attribution-derived gene lists with expression-matched random genes and an untrained
+  network, not only with uniform random genes: abundant genes alone produce many enrichments.
 * Results are on TCGA only. This is a research tool for generating hypotheses, not a diagnostic.
 
 ## License
@@ -148,8 +182,8 @@ Subramanian et al. 2005).
 
 ```bibtex
 @article{peart2026pathwaytracing,
-  title   = {Prediction-to-Pathway Tracing: An Explainable Transformer for Pan-Cancer
-             Classification and Biomarker Discovery},
+  title   = {Prediction-to-Pathway Tracing: Explainable Pan-Cancer Classification and
+             Biological Interpretation of Transcriptomic Profiles},
   author  = {Peart, Keniel and Grundy, Joanna},
   journal = {arXiv preprint},
   year    = {2026}

@@ -1,0 +1,134 @@
+{
+"ACC": [
+"DLK1"
+],
+"BLCA": [
+"S100P",
+"KRT19"
+],
+"BRCA": [
+"XBP1",
+"MGP",
+"AZGP1",
+"CRABP2",
+"SLC39A6"
+],
+"CESC": [
+"KRT17",
+"SFN",
+"S100A11",
+"TACSTD2",
+"ACTG1",
+"S100A8",
+"S100A9"
+],
+"CHOL": [
+"TM4SF4"
+],
+"COAD": [
+"RPS21"
+],
+"DLBC": [
+"IGKC",
+"ACTG1",
+"HLA-DRA",
+"RPS19",
+"RPS12",
+"HLA-DRB1"
+],
+"ESCA": [],
+"GBM": [
+"CLU",
+"TUBA1A",
+"TMSB4XP8",
+"PEA15",
+"CHI3L1"
+],
+"HNSC": [
+"KRT14",
+"S100A9",
+"KRT5"
+],
+"KICH": [],
+"KIRC": [],
+"KIRP": [],
+"LAML": [],
+"LGG": [
+"GFAP",
+"CLU"
+],
+"LIHC": [
+"ALB",
+"APOA2"
+],
+"LUAD": [
+"SFTPB",
+"SLC34A2"
+],
+"LUSC": [
+"SFTPB",
+"KRT6A",
+"IGKC",
+"SFTPA2"
+],
+"MESO": [
+"UPK3B",
+"ITLN1",
+"TM4SF1",
+"BGN",
+"KRT18"
+],
+"OV": [
+"FTH1"
+],
+"PAAD": [
+"INS",
+"PRSS2"
+],
+"PCPG": [
+"CHGA"
+],
+"PRAD": [
+"KLK3",
+"MSMB",
+"KLK2",
+"ACP3"
+],
+"READ": [
+"ACTG1",
+"CEACAM5",
+"RPS21",
+"PHGR1",
+"CKB",
+"AC108865.1"
+],
+"SARC": [
+"COL3A1",
+"ACTB",
+"S100A6",
+"COL1A1",
+"LGALS1"
+],
+"SKCM": [
+"PMEL"
+],
+"STAD": [],
+"TGCT": [
+"IGKC"
+],
+"THCA": [
+"TG"
+],
+"THYM": [
+"CCL25",
+"PLTP"
+],
+"UCEC": [
+"WFDC2",
+"SCGB2A1"
+],
+"UCS": [],
+"UVM": [
+"PMEL"
+]
+}

@@ -28,14 +28,14 @@ from torch.utils.data import DataLoader, TensorDataset, WeightedRandomSampler
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from pathway_tracing.data import Dataset  # noqa: E402
-from pathway_tracing.model import GeneTransformer, ModelConfig, load_checkpoint, save_checkpoint  # noqa: E402
+from pathway_tracing.model import GeneTransformer, ModelConfig, load_checkpoint, prepare_input, save_checkpoint  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--data", required=True)
 ap.add_argument("--out", required=True)
 ap.add_argument("--dim", type=int, default=512)
 ap.add_argument("--heads", type=int, default=4)
-ap.add_argument("--layers", type=int, default=1)
+ap.add_argument("--layers", type=int, default=1, help="self-attention layers (0 = attention-free: conv + MLP head)")
 ap.add_argument("--dropout", type=float, default=0.3)
 ap.add_argument("--lr", type=float, default=1e-4)
 ap.add_argument("--epochs", type=int, default=100)
@@ -48,6 +48,7 @@ ap.add_argument("--split", default="paper", choices=["paper", "60_20_20", "70_20
 ap.add_argument("--fold", type=int, default=0)
 ap.add_argument("--folds", type=int, default=5)
 ap.add_argument("--metrics-out", default="", help="write test metrics of the best checkpoint here")
+ap.add_argument("--log-input", action="store_true", help="train on log2(FPKM + 1) instead of raw FPKM")
 ap.add_argument("--max-train", type=int, default=0, help="debug: cap the number of training samples")
 a = ap.parse_args()
 
@@ -80,6 +81,8 @@ if a.max_train:
 print(f"split {a.split}{'/' + str(a.fold) if a.split == 'cv' else ''}: "
       f"train {len(ytr)}  val {len(yva)}  test {len(yte)}", flush=True)
 
+cfg = ModelConfig(Xtr.shape[1], C, a.dim, a.heads, a.layers, a.dropout, a.log_input)
+Xtr, Xva, Xte = (prepare_input(np.nan_to_num(v), cfg) for v in (Xtr, Xva, Xte))
 counts = np.bincount(ytr, minlength=C).astype(np.float64)
 class_w = torch.tensor(1.0 / np.maximum(counts, 1), dtype=torch.float32)
 train_set = TensorDataset(torch.from_numpy(Xtr), torch.from_numpy(ytr))
@@ -91,7 +94,7 @@ else:
     loader = DataLoader(train_set, batch_size=a.batch_size, sampler=sampler)
     criterion = nn.CrossEntropyLoss(weight=class_w.to(dev), label_smoothing=a.label_smoothing)
 
-model = GeneTransformer(ModelConfig(Xtr.shape[1], C, a.dim, a.heads, a.layers, a.dropout)).to(dev)
+model = GeneTransformer(cfg).to(dev)
 opt = torch.optim.Adam(model.parameters(), lr=a.lr)
 
 
